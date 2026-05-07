@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Aqua Shine Car Wash — Ahmedabad's Premium Car Spa</title>
+<meta name="description" content="Ahmedabad's best professional car wash. Book online in 60 seconds. Exterior wash from ₹199. Ceramic coating, interior detailing, and luxury packages."/>
+<meta property="og:title" content="Aqua Shine Car Wash Ahmedabad"/>
+<meta property="og:description" content="Premium car spa in Ahmedabad. Book online now."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --navy:#050d1a;
+  --navy2:#0a1628;
+  --cyan:#00d4ff;
+  --cyan2:#00a8cc;
+  --gold:#f0c040;
+  --white:#f5f8fc;
+  --gray:#8899aa;
+  --card:#0d1e30;
+  --card2:#122035;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--navy2)}::-webkit-scrollbar-thumb{background:var(--cyan2);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;transition:all .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(5,13,26,.95);backdrop-filter:blur(12px);border-bottom-color:rgba(0,212,255,.15)}
+.logo{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:-.01em;color:var(--white)}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--gray);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--cyan);color:var(--navy);padding:.5rem 1.25rem;border-radius:100px;font-size:.875rem;font-weight:600;text-decoration:none;transition:all .2s}
+.nav-cta:hover{background:var(--white);color:var(--navy)}
+.nav-lang{background:none;border:1px solid rgba(0,212,255,.3);color:var(--cyan);padding:.35rem .75rem;border-radius:100px;font-size:.8rem;cursor:pointer;transition:all .2s}
+.nav-lang:hover{border-color:var(--cyan);background:rgba(0,212,255,.1)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--white);border-radius:1px;transition:all .3s;display:block}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(5,13,26,.98);backdrop-filter:blur(20px);padding:1.5rem 5%;border-bottom:1px solid rgba(0,212,255,.1);z-index:99}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--gray);text-decoration:none;font-size:.95rem}
+.mobile-menu a:hover{color:var(--white)}
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;overflow:hidden}
+#bg-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-gradient{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%, rgba(0,212,255,.12) 0%, transparent 70%), radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0,168,204,.06) 0%, transparent 60%)}
+.parallax-layer{position:absolute;inset:0;pointer-events:none}
+.p-l1{background:radial-gradient(ellipse 120% 60% at 50% 120%, rgba(0,212,255,.08) 0%, transparent 55%);transform:translateY(0);transition:transform .1s linear}
+.p-l2{background:radial-gradient(ellipse 80% 40% at 70% 80%, rgba(240,192,64,.04) 0%, transparent 50%)}
+.hero-content{position:relative;z-index:2;width:100%;padding:0 5%;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;max-width:1200px;margin:0 auto}
+.hero-text{}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.25);border-radius:100px;padding:.35rem 1rem;font-size:.8rem;color:var(--cyan);margin-bottom:1.5rem;letter-spacing:.05em;text-transform:uppercase}
+.hero-badge::before{content:'●';font-size:.5rem;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.25rem}
+h1 .accent{color:var(--cyan);display:block}
+h1 .accent2{color:var(--gold)}
+.hero-sub{font-size:1rem;color:var(--gray);line-height:1.7;max-width:420px;margin-bottom:2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--cyan);color:var(--navy);padding:.8rem 2rem;border-radius:100px;font-size:.95rem;font-weight:600;text-decoration:none;transition:all .25s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,212,255,.35)}
+.btn-ghost{border:1px solid rgba(255,255,255,.2);color:var(--white);padding:.8rem 2rem;border-radius:100px;font-size:.95rem;font-weight:500;text-decoration:none;transition:all .25s;display:inline-block}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem}
+.stat{}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--white)}
+.stat-num span{color:var(--cyan)}
+.stat-label{font-size:.75rem;color:var(--gray);text-transform:uppercase;letter-spacing:.08em}
+#three-canvas-wrap{position:relative;height:480px;display:flex;align-items:center;justify-content:center}
+#three-canvas{width:100%;height:100%;border-radius:16px}
+.car-glow{position:absolute;bottom:0;left:10%;right:10%;height:80px;background:radial-gradient(ellipse 80% 100% at 50% 100%, rgba(0,212,255,.2) 0%, transparent 70%);filter:blur(12px);pointer-events:none}
+.car-rotate-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:.75rem;color:rgba(0,212,255,.5);letter-spacing:.08em;white-space:nowrap}
+
+/* SECTIONS */
+section{padding:6rem 5%;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-tag{display:inline-block;font-size:.75rem;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.75rem}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+h2 em{color:var(--cyan);font-style:normal}
+.section-sub{color:var(--gray);margin-top:.75rem;font-size:1rem;max-width:540px;margin-left:auto;margin-right:auto}
+
+/* SERVICES */
+#services{padding-top:2rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.service-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:2rem;position:relative;overflow:hidden;transition:all .35s;cursor:default;transform-style:preserve-3d}
+.service-card::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(ellipse 80% 80% at 50% -20%, rgba(0,212,255,.1) 0%, transparent 60%);opacity:0;transition:opacity .35s}
+.service-card:hover{border-color:rgba(0,212,255,.3);transform:translateY(-6px) rotateX(2deg) rotateY(-1deg);box-shadow:0 20px 40px rgba(0,0,0,.4),0 0 0 1px rgba(0,212,255,.1)}
+.service-card:hover::before{opacity:1}
+.service-card.popular{border-color:rgba(0,212,255,.4);background:linear-gradient(135deg,var(--card2) 0%,rgba(0,212,255,.05) 100%)}
+.popular-badge{position:absolute;top:1.25rem;right:1.25rem;background:var(--cyan);color:var(--navy);font-size:.7rem;font-weight:700;padding:.2rem .7rem;border-radius:100px;letter-spacing:.05em;text-transform:uppercase}
+.service-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem}
+.icon-basic{background:rgba(0,212,255,.1)}
+.icon-premium{background:rgba(0,212,255,.15)}
+.icon-deluxe{background:rgba(240,192,64,.12)}
+.service-card h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:.5rem}
+.service-card .price{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--cyan);margin:.75rem 0}
+.service-card .price small{font-size:.9rem;color:var(--gray);font-weight:400;font-family:'DM Sans',sans-serif}
+.service-card ul{list-style:none;margin:1rem 0 1.5rem}
+.service-card ul li{font-size:.875rem;color:var(--gray);padding:.3rem 0;display:flex;align-items:center;gap:.5rem}
+.service-card ul li::before{content:'✓';color:var(--cyan);font-size:.8rem;flex-shrink:0}
+.btn-service{width:100%;padding:.75rem;border-radius:100px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .25s;border:none;text-align:center}
+.btn-service-ghost{background:rgba(255,255,255,.07);color:var(--white)}
+.btn-service-ghost:hover{background:rgba(0,212,255,.15);color:var(--cyan)}
+.btn-service-filled{background:var(--cyan);color:var(--navy)}
+.btn-service-filled:hover{background:var(--white);box-shadow:0 4px 16px rgba(0,212,255,.3)}
+
+/* BOOKING */
+#booking{background:linear-gradient(135deg, rgba(0,212,255,.04) 0%, transparent 50%);border-radius:32px;border:1px solid rgba(0,212,255,.1);margin:0 5% 0;max-width:1100px;margin-left:auto;margin-right:auto;padding:4rem}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.booking-info h2{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:.75rem}
+.booking-info p{color:var(--gray);line-height:1.7;margin-bottom:1.5rem}
+.booking-perks{list-style:none}
+.booking-perks li{display:flex;align-items:center;gap:.75rem;padding:.5rem 0;color:var(--gray);font-size:.9rem}
+.perk-icon{width:32px;height:32px;border-radius:8px;background:rgba(0,212,255,.1);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.form-card{background:var(--card);border-radius:20px;padding:2rem;border:1px solid rgba(255,255,255,.07)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem}
+.form-group{margin-bottom:.75rem}
+.form-group label{display:block;font-size:.8rem;font-weight:500;color:var(--gray);margin-bottom:.4rem;letter-spacing:.04em;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:.7rem 1rem;font-size:.9rem;color:var(--white);font-family:'DM Sans',sans-serif;transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--cyan);background:rgba(0,212,255,.05)}
+.form-group select option{background:var(--navy2);color:var(--white)}
+.form-group input::placeholder{color:var(--gray)}
+.form-steps{display:flex;gap:.5rem;margin-bottom:1.5rem;align-items:center}
+.form-step{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15);transition:all .3s}
+.form-step.active{background:var(--cyan);width:24px;border-radius:4px}
+.form-step.done{background:rgba(0,212,255,.4)}
+.btn-book{width:100%;background:var(--cyan);color:var(--navy);border:none;padding:.9rem;border-radius:100px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif}
+.btn-book:hover{background:var(--white);box-shadow:0 6px 20px rgba(0,212,255,.3);transform:translateY(-2px)}
+.whatsapp-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.75rem;color:var(--gray);font-size:.85rem}
+.whatsapp-cta a{color:#25d366;text-decoration:none;font-weight:500}
+.whatsapp-cta a:hover{text-decoration:underline}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.testimonial-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:1.75rem;transition:border-color .2s}
+.testimonial-card:hover{border-color:rgba(0,212,255,.2)}
+.stars{color:var(--gold);font-size:1rem;letter-spacing:.1em;margin-bottom:1rem}
+.testimonial-card p{color:var(--gray);font-size:.9rem;line-height:1.7;margin-bottom:1.25rem;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:.75rem}
+.avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.875rem;flex-shrink:0}
+.reviewer-info .name{font-size:.9rem;font-weight:600;color:var(--white)}
+.reviewer-info .car{font-size:.75rem;color:var(--gray)}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;grid-auto-rows:200px}
+.gallery-item{border-radius:16px;overflow:hidden;cursor:pointer;position:relative;background:var(--card2)}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item:nth-child(4){grid-column:span 2}
+.gallery-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;transition:all .3s}
+.gallery-item:hover .gallery-placeholder{transform:scale(1.03)}
+.gallery-icon{font-size:2.5rem;opacity:.4}
+.gallery-label{font-size:.75rem;color:var(--gray);text-transform:uppercase;letter-spacing:.1em}
+
+/* LOCATION */
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.location-info h3{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:1rem}
+.info-block{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:1.25rem}
+.info-icon{width:40px;height:40px;border-radius:10px;background:rgba(0,212,255,.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.info-block h4{font-size:.85rem;font-weight:500;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem}
+.info-block p{font-size:.95rem;color:var(--white);line-height:1.5}
+.map-placeholder{background:var(--card);border-radius:20px;border:1px solid rgba(255,255,255,.07);height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;overflow:hidden;position:relative}
+.map-placeholder iframe{position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:20px;opacity:.8}
+.map-overlay{position:absolute;inset:0;pointer-events:none;border-radius:20px;border:1px solid rgba(0,212,255,.15)}
+.hours-table{width:100%;border-collapse:collapse;margin-top:1rem}
+.hours-table tr{border-bottom:1px solid rgba(255,255,255,.05)}
+.hours-table td{padding:.6rem 0;font-size:.9rem}
+.hours-table td:last-child{text-align:right;color:var(--cyan)}
+.hours-table td:first-child{color:var(--gray)}
+.hours-table tr.today td{color:var(--white) !important}
+.open-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(0,212,64,.12);color:#00d464;border:1px solid rgba(0,212,64,.2);border-radius:100px;padding:.3rem .8rem;font-size:.8rem;font-weight:600;margin-bottom:1rem}
+.open-badge::before{content:'●';font-size:.5rem;animation:pulse 1.5s infinite}
+
+/* FOOTER */
+footer{background:var(--navy2);border-top:1px solid rgba(255,255,255,.06);padding:3rem 5%;margin-top:4rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto}
+.footer-brand .logo{font-size:1.1rem;margin-bottom:.75rem;display:block}
+.footer-brand p{font-size:.875rem;color:var(--gray);line-height:1.7;max-width:260px}
+.footer-col h4{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--white);margin-bottom:1rem}
+.footer-col a{display:block;font-size:.875rem;color:var(--gray);text-decoration:none;padding:.25rem 0;transition:color .2s}
+.footer-col a:hover{color:var(--cyan)}
+.footer-bottom{max-width:1200px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;flex-wrap:gap 1rem}
+.footer-bottom p{font-size:.8rem;color:var(--gray)}
+.social-links{display:flex;gap:.75rem}
+.social-link{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:1rem;text-decoration:none;transition:all .2s;color:var(--gray)}
+.social-link:hover{background:rgba(0,212,255,.15);color:var(--cyan)}
+
+/* NOTIFICATION */
+.booking-toast{position:fixed;bottom:2rem;right:2rem;background:var(--card);border:1px solid rgba(0,212,255,.3);border-radius:16px;padding:1rem 1.5rem;font-size:.9rem;color:var(--white);z-index:999;transform:translateY(100px);opacity:0;transition:all .4s;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.booking-toast.show{transform:translateY(0);opacity:1}
+.booking-toast strong{color:var(--cyan)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hamburger{display:flex}
+  .nav-links,.nav-lang,.nav-cta{display:none}
+  .hero-content{grid-template-columns:1fr}
+  #three-canvas-wrap{height:280px}
+  .services-grid{grid-template-columns:1fr}
+  #booking{padding:2rem;margin:0 4%}
+  .booking-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-item:nth-child(4){grid-column:span 1}
+  .location-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  h1{font-size:2.2rem}
+  .hero-stats{gap:1.25rem}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-item:first-child{grid-row:span 1}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">Aqua<span>Shine</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Book Now</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:.75rem;align-items:center">
+    <button class="nav-lang" id="lang-btn" onclick="toggleLang()">हिन्दी</button>
+    <a href="#booking" class="nav-cta">Book a Wash</a>
+    <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" onclick="toggleMenu()">Services & Pricing</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#booking" onclick="toggleMenu()">Book a Wash</a>
+  <a href="#location" onclick="toggleMenu()">Location</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="https://wa.me/919876543210" target="_blank" style="color:#25d366">💬 WhatsApp Us</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="bg-canvas"></canvas>
+  <div class="hero-gradient"></div>
+  <div class="parallax-layer p-l1" id="pl1"></div>
+  <div class="parallax-layer p-l2"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge" data-i18n="badge">● Ahmedabad's #1 Car Spa</div>
+      <h1>
+        <span data-i18n="h1a">Your Car Deserves</span>
+        <span class="accent" data-i18n="h1b">The Shine</span>
+        <span data-i18n="h1c">It Was Born <span class="accent2">With.</span></span>
+      </h1>
+      <p class="hero-sub" data-i18n="herosub">Premium hand wash, ceramic coating & full detailing in the heart of Ahmedabad. Ready in 60 minutes or less.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary" data-i18n="bookbtn">Book a Wash — From ₹199</a>
+        <a href="#services" class="btn-ghost" data-i18n="servicebtn">View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">4.<span>9</span>★</div><div class="stat-label" data-i18n="s1">Google Rating</div></div>
+        <div class="stat"><div class="stat-num">12<span>K+</span></div><div class="stat-label" data-i18n="s2">Cars Washed</div></div>
+        <div class="stat"><div class="stat-num">3<span>min</span></div><div class="stat-label" data-i18n="s3">Avg. Booking</div></div>
+      </div>
+    </div>
+    <div id="three-canvas-wrap">
+      <canvas id="three-canvas" role="img" aria-label="Interactive 3D car model — drag to rotate"></canvas>
+      <div class="car-glow"></div>
+      <div class="car-rotate-hint">↻ DRAG TO ROTATE</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <p class="section-tag" data-i18n="tag-services">Our Services</p>
+    <h2>Choose Your <em>Perfect Wash</em></h2>
+    <p class="section-sub" data-i18n="service-sub">From a quick exterior refresh to a full luxury detail — we have the right package for every car and budget.</p>
+  </div>
+  <div class="services-grid">
+    <!-- Basic -->
+    <div class="service-card" id="card-basic">
+      <div class="service-icon icon-basic">💧</div>
+      <h3 data-i18n="s-basic">Basic Wash</h3>
+      <p style="color:var(--gray);font-size:.875rem">Perfect for a quick refresh</p>
+      <div class="price">₹199 <small data-i18n="incl-gst">incl. GST</small></div>
+      <ul>
+        <li data-i18n="b1">Exterior pressure wash</li>
+        <li data-i18n="b2">Foam pre-soak</li>
+        <li data-i18n="b3">Hand wash & rinse</li>
+        <li data-i18n="b4">Tyre & rim clean</li>
+        <li data-i18n="b5">Blow dry</li>
+      </ul>
+      <button class="btn-service btn-service-ghost" onclick="selectPackage('Basic ₹199')" data-i18n="book-basic">Book Basic</button>
+    </div>
+    <!-- Premium -->
+    <div class="service-card popular" id="card-premium">
+      <span class="popular-badge" data-i18n="popular">Most Popular</span>
+      <div class="service-icon icon-premium">✨</div>
+      <h3 data-i18n="s-premium">Premium Detail</h3>
+      <p style="color:var(--gray);font-size:.875rem">Our best-selling package</p>
+      <div class="price">₹399 <small data-i18n="incl-gst">incl. GST</small></div>
+      <ul>
+        <li data-i18n="p1">Everything in Basic</li>
+        <li data-i18n="p2">Interior vacuum & wipe</li>
+        <li data-i18n="p3">Dashboard & console polish</li>
+        <li data-i18n="p4">Glass cleaning (in & out)</li>
+        <li data-i18n="p5">Tyre dressing</li>
+        <li data-i18n="p6">Air freshener</li>
+      </ul>
+      <button class="btn-service btn-service-filled" onclick="selectPackage('Premium ₹399')" data-i18n="book-premium">Book Premium</button>
+    </div>
+    <!-- Deluxe -->
+    <div class="service-card" id="card-deluxe">
+      <div class="service-icon icon-deluxe">👑</div>
+      <h3 data-i18n="s-deluxe">Deluxe Ceramic</h3>
+      <p style="color:var(--gray);font-size:.875rem">Luxury protection treatment</p>
+      <div class="price">₹699 <small data-i18n="incl-gst">incl. GST</small></div>
+      <ul>
+        <li data-i18n="d1">Everything in Premium</li>
+        <li data-i18n="d2">Clay bar treatment</li>
+        <li data-i18n="d3">Machine polish</li>
+        <li data-i18n="d4">Ceramic coating spray</li>
+        <li data-i18n="d5">Leather conditioning</li>
+        <li data-i18n="d6">Engine bay cleaning</li>
+        <li data-i18n="d7">6-month paint protection</li>
+      </ul>
+      <button class="btn-service btn-service-ghost" onclick="selectPackage('Deluxe ₹699')" data-i18n="book-deluxe">Book Deluxe</button>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<div id="booking">
+  <div class="booking-grid">
+    <div class="booking-info">
+      <p class="section-tag" data-i18n="tag-booking">Online Booking</p>
+      <h2 data-i18n="book-heading">Reserve Your Spot in 60 Seconds</h2>
+      <p data-i18n="book-desc">No queues. Choose your package, pick a time slot, and we'll confirm via WhatsApp instantly.</p>
+      <ul class="booking-perks">
+        <li><div class="perk-icon">⚡</div><span data-i18n="perk1">Instant WhatsApp confirmation</span></li>
+        <li><div class="perk-icon">🔄</div><span data-i18n="perk2">Free reschedule up to 2 hours before</span></li>
+        <li><div class="perk-icon">📍</div><span data-i18n="perk3">Pick-up & drop available (Ahmedabad)</span></li>
+        <li><div class="perk-icon">💳</div><span data-i18n="perk4">Pay by UPI, card, or cash on arrival</span></li>
+      </ul>
+    </div>
+    <div class="form-card">
+      <div class="form-steps">
+        <div class="form-step active" id="fs1"></div>
+        <div class="form-step" id="fs2"></div>
+        <div class="form-step" id="fs3"></div>
+        <span style="font-size:.75rem;color:var(--gray);margin-left:.5rem" id="step-label">Step 1 of 3</span>
+      </div>
+      <form id="booking-form" onsubmit="submitBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lbl-name">Your Name</label>
+            <input type="text" id="fname" placeholder="Ravi Patel" required/>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl-phone">Mobile Number</label>
+            <input type="tel" id="fphone" placeholder="9876543210" pattern="[6-9][0-9]{9}" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl-car">Car Type</label>
+          <select id="fcar" required>
+            <option value="">Select car type</option>
+            <option value="hatchback">Hatchback (Alto, Swift, Baleno)</option>
+            <option value="sedan">Sedan (City, Verna, Ciaz)</option>
+            <option value="suv">SUV (Creta, Seltos, Fortuner)</option>
+            <option value="luxury">Luxury (BMW, Mercedes, Audi)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl-package">Package</label>
+          <select id="fpackage" required>
+            <option value="">Choose package</option>
+            <option value="basic">Basic Wash — ₹199</option>
+            <option value="premium">Premium Detail — ₹399</option>
+            <option value="deluxe">Deluxe Ceramic — ₹699</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lbl-date">Date</label>
+            <input type="date" id="fdate" required/>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl-time">Time Slot</label>
+            <select id="ftime" required>
+              <option value="">Select slot</option>
+              <option value="0800">8:00 AM</option>
+              <option value="0930">9:30 AM</option>
+              <option value="1100">11:00 AM</option>
+              <option value="1230">12:30 PM</option>
+              <option value="1400">2:00 PM</option>
+              <option value="1530">3:30 PM</option>
+              <option value="1700">5:00 PM</option>
+              <option value="1830">6:30 PM</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-book" data-i18n="confirm-btn">Confirm Booking →</button>
+      </form>
+      <div class="whatsapp-cta">
+        <span>Or book via</span>
+        <a href="https://wa.me/919876543210?text=Hi%2C%20I'd%20like%20to%20book%20a%20car%20wash" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header">
+    <p class="section-tag">Customer Stories</p>
+    <h2>Ahmedabad Loves <em>Aqua Shine</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Got the Deluxe package for my Creta. The ceramic coating is unreal — water just beads off. Worth every rupee. Will be back every month."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:rgba(0,212,255,.15);color:var(--cyan)">RP</div>
+        <div class="reviewer-info"><div class="name">Rajan Patel</div><div class="car">Hyundai Creta · SG Highway</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Booked via WhatsApp at 9am, car was done by 10:30. Interior looks brand new. The team is professional and the results speak for themselves."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:rgba(240,192,64,.12);color:var(--gold)">PS</div>
+        <div class="reviewer-info"><div class="name">Priya Shah</div><div class="car">Honda City · Satellite</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Took my BMW X5 here — they know how to handle luxury cars. No swirl marks, perfect finish. This is the only place I trust in Ahmedabad."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:rgba(0,212,64,.1);color:#00d464">AM</div>
+        <div class="reviewer-info"><div class="name">Arjun Mehta</div><div class="car">BMW X5 · Bodakdev</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <p class="section-tag">Before & After</p>
+    <h2>Results That <em>Speak</em></h2>
+    <p class="section-sub">Every car that leaves our bay looks like it just drove out of a showroom.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" style="background:linear-gradient(135deg,#0d1e30,#1a3050)">
+      <div class="gallery-placeholder"><div class="gallery-icon">🚗</div><div class="gallery-label">Exterior Detail</div></div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#0d2a20,#1a4030)">
+      <div class="gallery-placeholder"><div class="gallery-icon">✨</div><div class="gallery-label">Ceramic Coating</div></div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#1a1a30,#2a2050)">
+      <div class="gallery-placeholder"><div class="gallery-icon">🛋️</div><div class="gallery-label">Interior Clean</div></div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#0d1a2a,#1a3040)">
+      <div class="gallery-placeholder"><div class="gallery-icon">💦</div><div class="gallery-label">Foam Wash</div></div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#1a2a0d,#2a3a1a)">
+      <div class="gallery-placeholder"><div class="gallery-icon">🏆</div><div class="gallery-label">Luxury Detailing</div></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2rem">
+    <a href="#contact" class="btn-ghost" style="display:inline-block">View Full Gallery →</a>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-header">
+    <p class="section-tag">Find Us</p>
+    <h2>Visit Us in <em>Ahmedabad</em></h2>
+  </div>
+  <div class="location-grid">
+    <div class="location-info">
+      <div class="open-badge">Open Now</div>
+      <h3>Aqua Shine Car Spa</h3>
+      <div class="info-block">
+        <div class="info-icon">📍</div>
+        <div><h4>Address</h4><p>Plot 42, Near Iscon Temple,<br>S.G. Highway, Ahmedabad – 380054</p></div>
+      </div>
+      <div class="info-block">
+        <div class="info-icon">📞</div>
+        <div><h4>Phone</h4><p><a href="tel:+919876543210" style="color:var(--cyan);text-decoration:none">+91 98765 43210</a></p></div>
+      </div>
+      <div class="info-block">
+        <div class="info-icon">🕒</div>
+        <div>
+          <h4>Hours</h4>
+          <table class="hours-table">
+            <tr class="today"><td>Mon – Fri</td><td>8:00 AM – 8:00 PM</td></tr>
+            <tr><td>Saturday</td><td>7:00 AM – 9:00 PM</td></tr>
+            <tr><td>Sunday</td><td>9:00 AM – 6:00 PM</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <iframe
+        title="Aqua Shine Car Wash location on Google Maps, SG Highway Ahmedabad"
+        src="https://maps.google.com/maps?q=SG+Highway+Ahmedabad&t=&z=14&ie=UTF8&iwloc=&output=embed"
+        allowfullscreen loading="lazy">
+      </iframe>
+      <div class="map-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width:600px">
+  <div class="section-header">
+    <p class="section-tag">Get in Touch</p>
+    <h2>Questions? <em>Let's Talk.</em></h2>
+  </div>
+  <div style="background:var(--card);border-radius:20px;padding:2rem;border:1px solid rgba(255,255,255,.07)">
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" placeholder="Your name"/>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="your@email.com"/>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea rows="4" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:.7rem 1rem;font-size:.9rem;color:var(--white);font-family:'DM Sans',sans-serif;resize:vertical;outline:none" placeholder="How can we help?"></textarea>
+    </div>
+    <button class="btn-book" onclick="showToast('Message sent! We\'ll reply within 2 hours.')">Send Message</button>
+    <div class="whatsapp-cta" style="margin-top:1rem">
+      <span>Prefer instant reply?</span>
+      <a href="https://wa.me/919876543210" target="_blank">Message us on WhatsApp ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Aqua<span>Shine</span></span>
+      <p>Ahmedabad's most trusted premium car spa. Serving S.G. Highway, Satellite, Bodakdev, and surrounding areas since 2019.</p>
+      <div class="social-links" style="margin-top:1rem">
+        <a class="social-link" href="#" aria-label="Instagram">📸</a>
+        <a class="social-link" href="#" aria-label="Facebook">👍</a>
+        <a class="social-link" href="https://wa.me/919876543210" aria-label="WhatsApp">💬</a>
+        <a class="social-link" href="#" aria-label="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Basic Wash</a>
+      <a href="#services">Premium Detail</a>
+      <a href="#services">Ceramic Coating</a>
+      <a href="#services">Interior Clean</a>
+      <a href="#services">Engine Bay</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#">Careers</a>
+      <a href="#">Franchise</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+919876543210">+91 98765 43210</a>
+      <a href="mailto:hello@aquashine.in">hello@aquashine.in</a>
+      <a href="https://wa.me/919876543210">WhatsApp</a>
+      <a href="#location">Directions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Aqua Shine Car Spa, Ahmedabad. All rights reserved. | GST: 24AABCU9603R1ZN</p>
+    <div style="display:flex;gap:1.25rem">
+      <a href="#" style="font-size:.8rem;color:var(--gray);text-decoration:none">Privacy Policy</a>
+      <a href="#" style="font-size:.8rem;color:var(--gray);text-decoration:none">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="booking-toast" id="toast"></div>
+
+<script>
+// ============ TRANSLATIONS ============
+const translations = {
+  en: {
+    badge:'● Ahmedabad\'s #1 Car Spa', h1a:'Your Car Deserves', h1b:'The Shine', h1c:'It Was Born With.',
+    herosub:'Premium hand wash, ceramic coating & full detailing in the heart of Ahmedabad. Ready in 60 minutes or less.',
+    bookbtn:'Book a Wash — From ₹199', servicebtn:'View Services',
+    s1:'Google Rating', s2:'Cars Washed', s3:'Avg. Booking'
+  },
+  hi: {
+    badge:'● अहमदाबाद का नं.1 कार स्पा', h1a:'आपकी गाड़ी की', h1b:'चमक वापस लाएं', h1c:'पहले जैसी।',
+    herosub:'अहमदाबाद में प्रीमियम हाथ से धुलाई, सिरेमिक कोटिंग और पूर्ण डिटेलिंग। 60 मिनट में तैयार।',
+    bookbtn:'बुकिंग करें — ₹199 से', servicebtn:'सेवाएं देखें',
+    s1:'गूगल रेटिंग', s2:'गाड़ियां धुली', s3:'बुकिंग समय'
+  }
+};
+let lang = 'en';
+function toggleLang() {
+  lang = lang === 'en' ? 'hi' : 'en';
+  document.getElementById('lang-btn').textContent = lang === 'en' ? 'हिन्दी' : 'English';
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(t[key]) el.textContent = t[key];
+  });
+}
+
+// ============ NAV SCROLL ============
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  const py = window.scrollY * 0.3;
+  document.getElementById('pl1').style.transform = `translateY(${py}px)`;
+});
+
+// ============ MOBILE MENU ============
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ============ BOOKING HELPERS ============
+function selectPackage(pkg) {
+  const map = {'Basic ₹199':'basic','Premium ₹399':'premium','Deluxe ₹699':'deluxe'};
+  document.getElementById('fpackage').value = map[pkg] || '';
+  document.querySelector('#booking').scrollIntoView({behavior:'smooth'});
+}
+
+function submitBooking(e) {
+  e.preventDefault();
+  const name = document.getElementById('fname').value;
+  const pkg = document.getElementById('fpackage').value;
+  showToast(`🎉 Booking confirmed for ${name}! ${pkg.charAt(0).toUpperCase()+pkg.slice(1)} package. Check WhatsApp for details.`);
+  e.target.reset();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4500);
+}
+
+// Set min date to today
+const td = new Date();
+document.getElementById('fdate').min = td.toISOString().split('T')[0];
+
+// ============ THREE.JS CAR SCENE ============
+(function() {
+  const canvas = document.getElementById('three-canvas');
+  if(!canvas || typeof THREE === 'undefined') return;
+
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(4, 2, 5);
+  camera.lookAt(0, 0.2, 0);
+
+  // Lighting
+  const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+  scene.add(ambient);
+  const key = new THREE.DirectionalLight(0x00d4ff, 2);
+  key.position.set(5, 5, 5);
+  key.castShadow = true;
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.8);
+  fill.position.set(-5, 3, -2);
+  scene.add(fill);
+  const rim = new THREE.PointLight(0x0088ff, 1.5, 20);
+  rim.position.set(-3, 4, -4);
+  scene.add(rim);
+  const ground_light = new THREE.PointLight(0x004466, 1, 10);
+  ground_light.position.set(0, -1, 0);
+  scene.add(ground_light);
+
+  // Build a stylised car from geometry
+  function makeMat(color, metalness=0, roughness=0.4, emissive=0) {
+    return new THREE.MeshStandardMaterial({color, metalness, roughness, emissiveIntensity: emissive > 0 ? 1 : 0, emissive: emissive || 0});
+  }
+  const bodyMat = makeMat(0x1a3a5c, 0.7, 0.2);
+  const glassMat = new THREE.MeshStandardMaterial({color:0x88ccee, metalness:0.1, roughness:0, transparent:true, opacity:0.45});
+  const chromeMat = makeMat(0xaaccdd, 0.95, 0.1);
+  const tyreMat = makeMat(0x111111, 0, 0.9);
+  const rimMat = makeMat(0xccddee, 0.9, 0.15);
+  const lightMat = new THREE.MeshStandardMaterial({color:0xffeebb, emissive:0xffeebb, emissiveIntensity:1.2});
+
+  const car = new THREE.Group();
+
+  // Body
+  function box(w,h,d,mat,x=0,y=0,z=0) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
+    m.position.set(x,y,z); m.castShadow=true; car.add(m); return m;
+  }
+  // Lower body
+  box(3.4,0.5,1.5,bodyMat,0,0.4,0);
+  // Upper cabin
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.2,0.65,1.35), bodyMat);
+  cabin.position.set(-0.1,0.9,0); cabin.castShadow=true; car.add(cabin);
+  // Hood slope
+  const hoodGeo = new THREE.BufferGeometry();
+  hoodGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
+    1.1,0.65,0.68, 1.7,0.15,0.75, 1.7,0.15,-0.75, 1.1,0.65,-0.68,
+    1.1,0.65,0.68, 1.1,0.65,-0.68, 1.7,0.15,-0.75, 1.7,0.15,0.75
+  ]),3));
+  hoodGeo.setIndex([0,1,2,0,2,3,4,5,6,4,6,7]);
+  hoodGeo.computeVertexNormals();
+  const hood = new THREE.Mesh(hoodGeo, bodyMat); hood.castShadow=true; car.add(hood);
+  // Trunk
+  const trunkGeo = new THREE.BufferGeometry();
+  trunkGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
+    -1.1,0.65,0.68,-1.7,0.15,0.75,-1.7,0.15,-0.75,-1.1,0.65,-0.68,
+    -1.1,0.65,0.68,-1.1,0.65,-0.68,-1.7,0.15,-0.75,-1.7,0.15,0.75
+  ]),3));
+  trunkGeo.setIndex([0,2,1,0,3,2,4,6,5,4,7,6]);
+  trunkGeo.computeVertexNormals();
+  const trunk = new THREE.Mesh(trunkGeo, bodyMat); trunk.castShadow=true; car.add(trunk);
+  // Windshield
+  const wGeo = new THREE.BufferGeometry();
+  wGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
+    1.1,0.63,0.67,0.9,1.17,0.62,-0.9,1.17,-0.62,-1.1,0.63,-0.67,
+    1.1,0.63,-0.67,0.9,1.17,-0.62,-0.9,1.17,0.62,-1.1,0.63,0.67
+  ]),3));
+  // simplified 2 quads
+  const wsGeo = new THREE.PlaneGeometry(1.8,0.7);
+  const ws = new THREE.Mesh(wsGeo, glassMat);
+  ws.position.set(0.95,0.9,0); ws.rotation.set(0,Math.PI/2,Math.PI/8); car.add(ws);
+  const rs = new THREE.Mesh(new THREE.PlaneGeometry(1.8,0.55), glassMat);
+  rs.position.set(-0.8,0.9,0); rs.rotation.set(0,Math.PI/2,-Math.PI/12); car.add(rs);
+  // Side windows
+  const sw = new THREE.PlaneGeometry(2.0,0.45);
+  const swL = new THREE.Mesh(sw, glassMat); swL.position.set(-0.05,0.95,0.69); car.add(swL);
+  const swR = new THREE.Mesh(sw, glassMat); swR.position.set(-0.05,0.95,-0.69); swR.rotation.y=Math.PI; car.add(swR);
+  // Wheels
+  function wheel(x,z) {
+    const g = new THREE.Group(); g.position.set(x, 0.2, z);
+    const tyre = new THREE.Mesh(new THREE.TorusGeometry(0.32,0.11,16,32), tyreMat);
+    tyre.rotation.y = Math.PI/2; g.add(tyre);
+    const rim2 = new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.12,16), rimMat);
+    rim2.rotation.z = Math.PI/2; g.add(rim2);
+    car.add(g); return g;
+  }
+  const wheels = [wheel(1.2,0.8),wheel(1.2,-0.8),wheel(-1.2,0.8),wheel(-1.2,-0.8)];
+  // Chrome trim
+  const bumperF = new THREE.Mesh(new THREE.BoxGeometry(0.08,0.1,1.4), chromeMat);
+  bumperF.position.set(1.71,0.2,0); car.add(bumperF);
+  const bumperR = new THREE.Mesh(new THREE.BoxGeometry(0.08,0.1,1.4), chromeMat);
+  bumperR.position.set(-1.71,0.2,0); car.add(bumperR);
+  // Headlights
+  const hl = new THREE.Mesh(new THREE.BoxGeometry(0.12,0.1,0.3), lightMat);
+  hl.position.set(1.72,0.4,0.4); car.add(hl);
+  const hlr = new THREE.Mesh(new THREE.BoxGeometry(0.12,0.1,0.3), lightMat);
+  hlr.position.set(1.72,0.4,-0.4); car.add(hlr);
+  const tl = new THREE.Mesh(new THREE.BoxGeometry(0.1,0.1,0.3), new THREE.MeshStandardMaterial({color:0xff4400,emissive:0xff2200,emissiveIntensity:.8}));
+  tl.position.set(-1.72,0.4,0.4); car.add(tl);
+  const tlr = tl.clone(); tlr.position.set(-1.72,0.4,-0.4); car.add(tlr);
+  // Ground shadow disc
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(2,48), new THREE.MeshBasicMaterial({color:0x000000, opacity:0.25, transparent:true}));
+  shadow.rotation.x=-Math.PI/2; shadow.position.y=-0.13; car.add(shadow);
+
+  car.position.y = 0.15;
+  scene.add(car);
+
+  // Resize handler
+  function resize() {
+    const w = canvas.parentElement.clientWidth;
+    const h = canvas.parentElement.clientHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Orbit (manual)
+  let isDragging=false, prevX=0, prevY=0, rotY=0, rotX=0.1;
+  canvas.addEventListener('mousedown', e => {isDragging=true; prevX=e.clientX; prevY=e.clientY;});
+  canvas.addEventListener('touchstart', e => {isDragging=true; prevX=e.touches[0].clientX;});
+  window.addEventListener('mouseup', () => isDragging=false);
+  window.addEventListener('touchend', () => isDragging=false);
+  window.addEventListener('mousemove', e => {
+    if(!isDragging) return;
+    rotY += (e.clientX - prevX) * 0.01;
+    rotX += (e.clientY - prevY) * 0.005;
+    rotX = Math.max(-0.3, Math.min(0.5, rotX));
+    prevX=e.clientX; prevY=e.clientY;
+  });
+  window.addEventListener('touchmove', e => {
+    if(!isDragging) return;
+    rotY += (e.touches[0].clientX - prevX)*0.01;
+    prevX=e.touches[0].clientX;
+  });
+
+  let autoRot = true;
+  canvas.addEventListener('mousedown', () => autoRot=false);
+  canvas.addEventListener('touchstart', () => autoRot=false);
+  let autoTimer;
+  window.addEventListener('mouseup', () => {autoTimer = setTimeout(() => autoRot=true, 3000)});
+
+  // Animate water droplets on canvas bg
+  const bgCanvas = document.getElementById('bg-canvas');
+  const bgCtx = bgCanvas.getContext('2d');
+  const drops = Array.from({length:60}, () => ({
+    x: Math.random()*window.innerWidth,
+    y: Math.random()*window.innerHeight,
+    r: Math.random()*2+0.5,
+    vy: Math.random()*0.3+0.1,
+    o: Math.random()*0.4+0.05
+  }));
+
+  function resizeBg() {
+    bgCanvas.width = window.innerWidth;
+    bgCanvas.height = window.innerHeight;
+  }
+  resizeBg();
+  window.addEventListener('resize', resizeBg);
+
+  let frame=0;
+  function animate() {
+    requestAnimationFrame(animate);
+    frame++;
+
+    // bg drops
+    bgCtx.clearRect(0,0,bgCanvas.width,bgCanvas.height);
+    drops.forEach(d => {
+      d.y += d.vy;
+      if(d.y > bgCanvas.height+10) { d.y=-10; d.x=Math.random()*bgCanvas.width; }
+      bgCtx.beginPath();
+      bgCtx.arc(d.x,d.y,d.r,0,Math.PI*2);
+      bgCtx.fillStyle = `rgba(0,212,255,${d.o})`;
+      bgCtx.fill();
+    });
+
+    // car rotation
+    if(autoRot) rotY += 0.005;
+    car.rotation.y = rotY;
+    car.rotation.x = rotX;
+    wheels.forEach(w => w.rotation.x = -frame*0.03);
+
+    // subtle float
+    car.position.y = 0.15 + Math.sin(frame*0.02)*0.04;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+// ============ SCROLL ANIMATIONS ============
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.style.opacity='1';
+      entry.target.style.transform='translateY(0)';
+    }
+  });
+}, {threshold:0.1});
+
+document.querySelectorAll('.service-card, .testimonial-card, .gallery-item, .info-block').forEach(el => {
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity .6s ease, transform .6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
